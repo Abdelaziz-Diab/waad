@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Waad Mohamed 🌸</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="lockScreen">
+  <div class="lock-stars" id="lockStars"></div>
+  <div class="lock-card">
+    <div class="lock-top-text">The most important day in the world</div>
+    <div class="lock-sub">🌸 7 / 9 / 2006 🌸</div>
+    <div class="lock-icon">🔐</div>
+    <div class="lock-label">Enter the password to continue</div>
+    <div class="lock-input-wrap">
+      <input type="text" id="passwordInput" placeholder="_ _ / _ _ / _ _ _ _" maxlength="20" onkeydown="if(event.key==='Enter')checkPassword()" />
+    </div>
+    <button class="lock-btn" onclick="checkPassword()">✨ Open</button>
+    <div class="lock-error" id="lockError"></div>
+    <div class="lock-hint">hint: a very special date 💜</div>
+  </div>
+</div>
+
+<div class="stars" id="stars"></div>
+<div class="floating-hearts" id="hearts"></div>
+
+<div class="container">
+  <div class="hero">
+    <div class="sparkles-row">✨ 🌸 ✨</div>
+    <h1 class="main-title">Happy Birthday</h1>
+    <div class="name-display">Waad Mohamed 💜</div>
+    <p class="subtitle">The most beautiful day of the year 🌸</p>
+  </div>
+
+  <div class="divider">🌸 🎂 🌸</div>
+
+  <div class="envelope-section">
+    <div style="text-align:center;">
+      <p style="color:#d8b4fe;margin-bottom:1.2rem;font-size:1rem;letter-spacing:2px;">There's a special letter inside for you ✉️</p>
+      <div class="envelope-wrap" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-body">
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-heart">💜</div>
+        </div>
+        <div class="envelope-label">Click here 🌸</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="letter-overlay" id="letterOverlay" onclick="closeIfOutside(event)">
+    <div class="letter-card" id="letterCard">
+      <button class="letter-close" onclick="closeLetter()">✕</button>
+      <div class="letter-hearts">💜 🌸 💜</div>
+      <div class="letter-title">...إلى أغلى ما عندي وعد</div>
+      <div class="letter-text">في يوم زيّ النهارده، الله بارك عيلتك بيكي
+ومن اللحظة دي، معنى الجمال اتغير للأبد 🌸
+
+من سنتين رحلتنا بدأت مع بعض
+واتملت بفرح، وخناق، وضحك، وغلط
+
+بس السنتين دول كانوا أجمل سنين في حياتي
+لأنك كنتي موجودة جنبي 💜
+
+ربنا يحفظك ويكرمك
+ويهديلك كل خطوة جاية
+
+أتمنى السنة دي تجيبلك غير الفرح
+وكل سنة وانتي بخير وبصحة وسعادة
+
+انتي أجمل وعد في الدنيا 🌸✨</div>
+      <div class="letter-signature">— بكل حبي 💜</div>
+    </div>
+  </div>
+
+  <div class="divider">💜 ✨ 💜</div>
+
+  <!-- Question Section -->
+  <div class="question-section" id="questionSection">
+    <div class="big-age">النهارده بقيتي رسمياً كبيرة 🎂 سنة أكبر</div>
+    <p class="question-text">عايزة تكملي ولا زهقتي؟ 💜</p>
+    <div class="choice-btns">
+      <button class="choice-btn btn-yes" onclick="handleChoice('yes')">🌸 كملي</button>
+      <button class="choice-btn btn-no" id="btnNo" onmouseenter="escapeBtn(event)" ontouchstart="escapeBtn(event)">😒 زهقت</button>
+    </div>
+  </div>
+
+  <!-- Answer: Yes -->
+  <div class="answer-card" id="answerYes">
+    <div class="answer-emoji">🎉💜🌸</div>
+    <p class="answer-text">يلا بينا يا حبيبتي<br>السنة دي هتبقي أحلى سنة في حياتك ✨<br>وأنا جنبك في كل خطوة 💜</p>
+    <button class="reset-btn" onclick="resetQuestion()">🔄 Go back</button>
+  </div>
+
+
+  <!-- Photo Gallery (shown when "هكمل" is clicked) -->
+  <div class="photo-gallery" id="photoGallery">
+    <div style="text-align:center;margin-bottom:1.2rem;">
+      <span style="font-size:1.1rem;color:#d8b4fe;letter-spacing:2px;">🌸 Waad's Gallery 🌸</span>
+    </div>
+    <div class="gallery-slide">
+      <div class="gallery-img-wrap">
+        <img id="galleryImg" src="" alt="Waad photo" />
+      </div>
+      <div class="gallery-counter"><span id="currentNum">1</span> / <span id="totalNum">9</span></div>
+      <div class="gallery-caption" id="galleryCaption">💜</div>
+      <div class="gallery-nav">
+        <button class="gallery-btn" onclick="prevPhoto()">&#8594;</button>
+        <button class="gallery-btn" onclick="nextPhoto()">&#8592;</button>
+      </div>
+      <div class="gallery-dots" id="galleryDots"></div>
+    </div>
+  </div>
+
+  <!-- Answer: No -->
+  <div class="answer-card" id="answerNo">
+    <div class="answer-emoji">😂💜</div>
+    <p class="answer-text">معلش يا وعد<br>بس خليكي شوية<br>عشان باحبك 💜🌸</p>
+    <button class="reset-btn" onclick="resetQuestion()">🔄 Go back</button>
+  </div>
+
+  <div class="divider">🌸 💜 🌸</div>
+
+  <div style="margin:2rem 0;">
+    <div style="text-align:center;font-family:'Dancing Script',cursive;font-size:2rem;color:#e879f9;margin-bottom:1.5rem;letter-spacing:3px;">🌙 My wishes for you</div>
+    <div class="wishes-grid">
+      <div class="wish-card"><div class="wish-icon">💜</div><div class="wish-text">ربنا يباركلك في كل حاجة بتتمنيها وأكتر</div></div>
+      <div class="wish-card"><div class="wish-icon">🌸</div><div class="wish-text">دايمًا تبقي مبسوطة وبتضحكي</div></div>
+      <div class="wish-card"><div class="wish-icon">✨</div><div class="wish-text">ربنا يحقق كل أحلامك</div></div>
+      <div class="wish-card"><div class="wish-icon">🎀</div><div class="wish-text">وكل سنة وانتي بصحة وسعادة وبركة</div></div>
+    </div>
+  </div>
+
+  <div class="footer">Made with all my love 💜 just for you Waad</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
